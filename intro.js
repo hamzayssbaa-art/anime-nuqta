@@ -4,7 +4,7 @@
  const q=new URLSearchParams(location.search);let skip0=0;try{skip0=sessionStorage.nskip;sessionStorage.removeItem('nskip')}catch(e){}if(q.has('nointro')||skip0){box.remove();return}
  // بالعربية دائمًا، وتحتها سطر إنجليزي صغير · always Arabic, with a small English line under it
  const ar=true,cv=box.querySelector('canvas'),x=cv.getContext('2d'),skip=box.querySelector('button');
- const TX={q:'ماذا ترى؟',qe:'What do you see?',L:['ن','ق','ط','ة'],w:'نقطة',we:'A point',tap:'المس النقطة',tape:'Touch the dot',skip:'تخطَّ · Skip',font:'"Noto Naskh Arabic","Amiri","Geeza Pro","Segoe UI",serif',fe:'Georgia,"Times New Roman",serif'};
+ const TX={q:'ماذا ترى؟',qe:'What do you see?',L:['ن','ق','طه'],w:'نقطه',we:'A point',tap:'المس النقطة',tape:'Touch the dot',skip:'تخطَّ · Skip',font:'"Noto Naskh Arabic","Amiri","Geeza Pro","Segoe UI",serif',fe:'Georgia,"Times New Roman",serif'};
  skip.textContent=TX.skip;box.setAttribute('aria-label',TX.q+' · '+TX.qe);
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,K=calm?.35:1;
  let W,H,D,cx0,cy0,R0;const fit=()=>{D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px';cx0=W/2;cy0=H*.4;R0=Math.max(10,Math.min(W,H)*.045)};fit();addEventListener('resize',fit);
@@ -37,7 +37,7 @@
   // الحروف واحدًا واحدًا، ثم تلتحم كلمة · letters one by one, then they join into a word
   const ly=cy0+R0*3.4+fs*2.3,gap=fs*1.25,n=TX.L.length;
   if(t>t4&&t<t6){const m=t>t5?ease((t-t5)/(t6-t5)):0;x.font='700 '+fs*1.2+'px '+TX.font;
-   for(let i=0;i<n;i++){const tt=t-t4-i*dl;if(tt<0)continue;const off=(i-(n-1)/2)*gap*(ar?-1:1)*(1-m);x.globalAlpha=Math.min(1,tt/300)*(1-m);x.fillStyle=i===n-1?'#ffd36b':'#fff';x.fillText(TX.L[i],cx0+off,ly+(1-ease(tt/300))*fs*.4)}x.globalAlpha=1}
+   for(let i=0;i<n;i++){const tt=t-t4-i*dl;if(tt<0)continue;const ws=TX.L.map(c=>x.measureText(c).width),sp=fs*.55,tot=ws.reduce((u,v)=>u+v,0)+sp*(n-1);let bef=0;for(let j=0;j<i;j++)bef+=ws[j]+sp;const off=(tot/2-bef-ws[i]/2)*(ar?1:-1)*(1-m);x.globalAlpha=Math.min(1,tt/300)*(1-m);x.fillStyle=i===n-1?'#ffd36b':'#fff';x.fillText(TX.L[i],cx0+off,ly+(1-ease(tt/300))*fs*.4)}x.globalAlpha=1}
   if(t>t5){const m=ease((t-t5)/(t6-t5));x.globalAlpha=m;x.fillStyle='#fff';x.font='700 '+fs*1.5+'px '+TX.font;x.fillText(TX.w+"!",cx0,ly);
    x.direction='ltr';x.globalAlpha=m*.6;x.font='400 '+fs*.42+'px '+TX.fe;x.fillText(TX.we,cx0,ly+fs*.95);x.direction='rtl';x.globalAlpha=1}
   // دعوة للمس · an invitation to touch
