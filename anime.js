@@ -271,7 +271,7 @@ const FAC=[
 const HUB={ar:['عوالم الأنمي','بوابة الأنمي','كل دائرة هنا عالم أنمي حقيقي. ادخل واحدة لتشاهد وتقرأ.'],en:['Anime worlds','Anime gate','Every circle here is a real anime world. Enter one to watch and read.']};
 const L=lng=>lng==='en'?1:0;
 self.FIXKIDS=n=>{
- if(n.id==='0'){const r=[{id:'a',kind:'animehub',extra:{hub:1}}];r[3]={id:'r',kind:'rootshub',extra:{roots:1},pos:PORT?[-.25,.32,.12]:[-.33,.33,.12]};return r}
+ if(n.id==='0'){const r=[{id:'a',kind:'animehub',extra:{hub:1}}];r[3]={id:'r',kind:'rootshub',extra:{roots:1},pos:PORT?[-.25,.32,.12]:[-.33,.33,.12]};r[4]={id:'m',kind:'makehub',extra:{open:1},pos:PORT?[.25,.33,.12]:[.3,.36,.14]};return r}
  if(n.roots)return ROOTS.map(w=>({id:w.id,kind:'rootwork',extra:{rw:w}}));
  if(n.rw&&!n.ri)return n.rw.imgs.map((m,j)=>({id:'i'+j,kind:'rootimg',extra:{rw:n.rw,ri:m}}));
  if(n.hub)return A.map(w=>({id:w.id,kind:w.scene,extra:{ai:w}}));
@@ -282,6 +282,7 @@ self.INFO=(n,lng)=>{const i=L(lng);
  if(n.fc){const q=n.fc[i?'en':'ar'];return{kind:n.ai.name[i],name:q[0],text:n.fc.f==='watch'&&!n.ai.video?W[i?'en':'ar'].sitei:q[1]}}
  const T=RT[i?'en':'ar'];
  if(n.roots)return{kind:T[0],name:T[1],text:T[2]};
+ if(n.open){const M=MK.TX[i?'en':'ar'];return{kind:M.sec,name:M.mk,text:M.hub}}
  if(n.ri)return{kind:n.rw.name[i],name:n.ri.cap[i],text:T[5]+' '+n.ri.from+' · '+PD[i]};
  if(n.rw)return{kind:n.rw.by[i],name:n.rw.name[i],text:n.rw.line[i]};
  if(n.ai)return{kind:n.ai.genre[i],name:n.ai.name[i],text:n.ai.line[i]};
@@ -294,8 +295,8 @@ const W={ar:{foot:'موقع معجبين غير رسمي، وكل الأعمال
   play:(c)=>'Tap to play the official trailer from the '+c+' channel on YouTube',yt:'Open on YouTube',vidn:'Nothing loads from YouTube until you tap.',age:'Age rating',plat:'Official platforms',avail:'Availability differs by country.',facts:'Facts',q:'The question:',novid:'I could not find an official trailer for this series on an official channel, so here is the official site instead.',sitei:'No official trailer here, only the official site.',open:'Open',img:'The original image',rootsh:'Roots of manga and comics'}};
 let curF=null,lang0='ar';
 self.ONFOCUS=(f,lng)=>{curF=f;lang0=lng;const w=W[lng]||W.ar,i=L(lng),fx=!!(f.fixed||f.hub||f.ai);
- $('add').hidden=fx;$('det').hidden=fx;
- const o=$('opn'),T=RT[i?'en':'ar'];if(f.fc){o.hidden=false;o.textContent=f.fc.f==='watch'&&!f.ai.video?w.open:f.fc[lng==='en'?'en':'ar'][2]}else if(f.rw){o.hidden=false;o.textContent=f.ri?T[4]:T[3]}else o.hidden=true;
+ $('add').hidden=fx&&!f.open;$('det').hidden=fx;$('auto').hidden=!!(f.mine||f.open);
+ const o=$('opn'),T=RT[i?'en':'ar'];if(f.fc){o.hidden=false;o.textContent=f.fc.f==='watch'&&!f.ai.video?w.open:f.fc[lng==='en'?'en':'ar'][2]}else if(f.rw){o.hidden=false;o.textContent=f.ri?T[4]:T[3]}else if(f.open){o.hidden=false;o.textContent=MK.TX[i?'en':'ar'].new}else if(f.mine){o.hidden=false;o.textContent=MK.TX[i?'en':'ar'].share}else o.hidden=true;
  const cr=f.ai?f.ai.credit[i]:f.rw?f.rw.credit[i]:'';$('fz').textContent=w.foot;$('fw').textContent=cr;$('fw').hidden=!cr;$('fc').textContent=w.cr;lift()};
 const lift=()=>{const h=$('foot').offsetHeight;$('bar').style.paddingBottom=(h+10)+'px'};addEventListener('resize',lift);
 /* ---------- النافذة · panel ---------- */
@@ -321,7 +322,7 @@ function fig(m,i){const T=RT[i?'en':'ar'],F=mk('figure'),im=mk('img');im.src=m.u
 function rbody(f){const i=L(lang0),out=[];if(f.ri){out.push(fig(f.ri,i));return out}
  const h=mk('p',null,'src');h.append(bdi(f.rw.sub[i]),' · '+f.rw.by[i]);out.push(h);f.rw.text[i].forEach(s=>out.push(mk('p',s)));f.rw.imgs.forEach(m=>out.push(fig(m,i)));out.push(mk('p',f.rw.credit[i],'src'));return out}
 addEventListener('DOMContentLoaded',()=>{
- $('opn').onclick=()=>{if(curF&&curF.rw){const i=L(lang0);open(curF.ri?curF.rw.name[i]+' · '+curF.ri.cap[i]:curF.rw.name[i],rbody(curF));return}if(curF&&curF.fc)open(curF.ai.name[L(lang0)]+' · '+curF.fc[lang0==='en'?'en':'ar'][0],body(curF))};
+ $('opn').onclick=()=>{if(curF&&curF.open)return MK.newWorld(curF);if(curF&&curF.mine)return MK.share(curF);if(curF&&curF.rw){const i=L(lang0);open(curF.ri?curF.rw.name[i]+' · '+curF.ri.cap[i]:curF.rw.name[i],rbody(curF));return}if(curF&&curF.fc)open(curF.ai.name[L(lang0)]+' · '+curF.fc[lang0==='en'?'en':'ar'][0],body(curF))};
  $('fc').onclick=()=>{const w=W[lang0],i=L(lang0),ul=mk('ul');A.forEach(a=>ul.append(mk('li',a.credit[i])));const u2=mk('ul');ROOTS.forEach(r=>u2.append(mk('li',r.credit[i])));open(w.crh,[mk('p',w.crp),ul,mk('h3',w.rootsh),u2])};
  $('pX').onclick=shut;$('pane').onclick=e=>{if(e.target===$('pane'))shut()};
  addEventListener('keydown',e=>{if($('pane').hidden)return;if(e.key==='Escape')shut();if(e.key!=='Tab'&&e.key!=='Enter'&&e.key!==' ')e.stopPropagation()},true);

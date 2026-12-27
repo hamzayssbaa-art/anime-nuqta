@@ -20,6 +20,15 @@ button:active{transform:translateY(1px)}
 #intro{position:fixed;inset:0;z-index:50;background:#000;touch-action:none;cursor:pointer}
 #intro canvas{display:block}
 #intro button{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));inset-inline-end:18px;background:none;border:1px solid rgba(255,255,255,.35);color:rgba(255,255,255,.75);border-radius:999px;padding:8px 16px;font:inherit;font-size:15px}
+#ed .mk{display:grid;justify-items:center;gap:4px}#ePv{width:min(220px,60vw);height:auto;aspect-ratio:1}
+#ed .lb{font:500 15px var(--k);display:block;margin-bottom:4px}
+.sws{display:flex;flex-wrap:wrap;gap:6px}.sw{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--ink)}.sw[aria-pressed=true]{outline:3px solid var(--hot);outline-offset:2px}
+#ed .chk{display:flex;gap:10px;align-items:center;font:500 17px var(--k)}#ed .chk input{width:24px;height:24px;min-height:0}
+#eParts{display:grid;gap:10px}#ed .parts{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ed .parts select{font-size:17px}
+#eSh{background:var(--hot);border-color:var(--hot);color:#fff}
+#guest{position:fixed;inset:70px 12px auto;margin:auto;max-width:560px;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--paper);border-radius:16px;padding:8px 10px 8px 14px;font:500 15px/1.35 var(--k);z-index:3}
+#guest button{min-height:34px;font-size:14px;flex:none;color:var(--ink);background:var(--paper)}
+#pane .lnk{width:100%;font:400 14px/1.4 monospace;border:2px solid var(--ink);border-radius:10px;padding:8px;direction:ltr}
 #pane figure{margin:16px 0}#pane figure img{display:block;width:100%;height:auto;border-radius:10px;background:#efe6d2;min-height:120px}
 #pane figcaption{font-size:15px;color:#5a5470;margin-top:6px;line-height:1.7}
 </style></head><body>
@@ -80,10 +89,15 @@ header>*{pointer-events:auto}
 <label><span data-t="en"></span><input id="eN" maxlength="40" autocomplete="off"></label>
 <label><span data-t="es"></span><textarea id="eS" rows="3" maxlength="300"></textarea></label>
 <label><span data-t="ek"></span><select id="eK"></select></label>
+<div class="mk"><canvas id="ePv" width="360" height="360"></canvas><small id="ePvL"></small></div>
+<div><span class="lb" id="eTL"></span><div class="sws" id="eT"></div></div>
+<label class="chk"><input type="checkbox" id="eCh"><span id="eChL"></span></label>
+<div id="eParts" hidden><div class="parts"><label><span></span><select id="eH"></select></label><label><span></span><select id="eCo"></select></label><label><span></span><select id="eSc"></select></label><label><span></span><select id="eW"></select></label><label><span></span><select id="ePw"></select></label></div>
+<div><span class="lb" id="eSkL"></span><div class="sws" id="eSk"></div></div><div><span class="lb" id="eHcL"></span><div class="sws" id="eHc"></div></div><div><span class="lb" id="eCcL"></span><div class="sws" id="eCc"></div></div><div><span class="lb" id="eScL"></span><div class="sws" id="eSw"></div></div></div>
 <div class="row"><button type="button" id="eR" data-t="er"></button><span><input type="file" id="eF" accept="image/*"><label class="file" for="eF" data-t="ei"></label></span><button type="button" id="eX" data-t="ex"></button></div>
 <small id="eM" data-t="em"></small>
-<div class="row"><button class="main" data-t="ok"></button><button type="button" id="eC" data-t="cp"></button><button type="button" id="eD" data-t="del"></button></div></form></div>
+<div class="row"><button class="main" data-t="ok"></button><button type="button" id="eSh"></button><button type="button" id="eC" data-t="cp"></button><button type="button" id="eD" data-t="del"></button></div></form></div>
 <footer id="foot"><span id="fz"></span><button id="fc"></button><small id="fw" hidden></small></footer>
 <div id="pane" hidden><article role="dialog" aria-modal="true" aria-labelledby="pH"><div class="ph"><h2 id="pH"></h2><button id="pX"></button></div><div id="pB"></div></article></div>
-<script src="scenes.js"></script><script src="anime.js"></script><script src="board.js"></script><script src="intro.js"></script>
+<script src="scenes.js"></script><script src="make.js"></script><script src="anime.js"></script><script src="board.js"></script><script src="intro.js"></script>
 </body></html>

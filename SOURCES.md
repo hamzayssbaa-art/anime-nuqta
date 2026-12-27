@@ -57,6 +57,8 @@ Each video was opened on YouTube; the channel was confirmed on the results page 
 لا يحوي الموقع أي صورة من أي أنمي. الخلفيات وشاشة البداية مرسومة بالكود في `anime.js` و`scenes.js` و`intro.js`.
 The site contains no image from any anime. Backgrounds and the opening screen are drawn in code in `anime.js`, `scenes.js` and `intro.js`.
 
+أجزاء الشخصية في `make.js` (الشعر والمعطف والوشاح والسلاح والقوة) أشكال بسيطة عامة رُسمت هنا، لا تأخذ من أي عمل. · The character parts in `make.js` are simple generic shapes drawn here, taken from no work.
+
 ### قسم الجذور · Roots section
 
 صور حقيقية تُحمَّل من Wikimedia Commons حين تكبر دائرتها على الشاشة، ولا تُنسخ إلى المستودع. تحققنا من رخصة كل ملف عبر واجهة Commons (حقل LicenseShortName) في 27 ديسمبر 2026: كلها «Public domain».

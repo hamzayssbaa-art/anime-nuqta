@@ -20,9 +20,9 @@
   x.fillStyle='#d8d8d8';x.fillRect(-s*.38,-s*2.4,s*.76,s*.35);x.restore()}
  const FZ=q.has('introat')?+q.get('introat'):null;// للاختبار فقط: تجميد اللحظة · test only: freeze a moment
  function frame(now){if(done)return;const t=FZ!=null?FZ:now-T0;x.setTransform(D,0,0,D,0,0);
-  if(burst){const b=(now-burst)/(calm?350:900),e=ease(b);x.fillStyle='#000';x.fillRect(0,0,W,H);
+  if(burst){const b=Math.min(1,Math.max(0,(now-burst)/(calm?350:900))),e=ease(b);x.fillStyle='#000';x.fillRect(0,0,W,H);
    const big=Math.hypot(W,H)*e+R0;x.fillStyle='#fff';x.beginPath();x.arc(cx0,cy0,big,0,TAU);x.fill();
-   for(const p of sparks){const d=p.v*e*Math.hypot(W,H)*.6;x.globalAlpha=Math.max(0,1-b);x.fillStyle=p.k;x.beginPath();x.arc(cx0+Math.cos(p.a)*d,cy0+Math.sin(p.a)*d,p.r*(1-b*.5),0,TAU);x.fill()}x.globalAlpha=1;
+   for(const p of sparks){const d=p.v*e*Math.hypot(W,H)*.6;x.globalAlpha=Math.max(0,1-b);x.fillStyle=p.k;x.beginPath();x.arc(cx0+Math.cos(p.a)*d,cy0+Math.sin(p.a)*d,Math.max(.1,p.r*(1-b*.5)),0,TAU);x.fill()}x.globalAlpha=1;
    box.style.opacity=String(Math.max(0,1-Math.max(0,b-.55)/.45));if(b>=1){end();return}requestAnimationFrame(frame);return}
   x.fillStyle='#000';x.fillRect(0,0,W,H);
   // النقطة ترسمها الريشة · the dot as the pen draws it

@@ -19,8 +19,15 @@ An endless zoom board: every circle grows into a world with more circles inside,
 | `board.js` | الزووم والتنسيق، منسوخ من لوحة النقطة · zoom and layout, copied from the Point Board (Nuqta, branch `zoom-board`) |
 | `scenes.js` | المشاهد المرسومة الأصلية · the original drawn scenes |
 | `anime.js` | بيانات العوالم التسعة وقسم الجذور ومشاهد الجو والنوافذ · data for the nine worlds and the roots section, mood scenes, panels |
+| `make.js` | القسم 3: اصنع عالمك، والشخصية، ورابط المشاركة · section 3: make your world, the character, the share link |
 | `intro.js` | شاشة البداية: صفحة سوداء ونقطة وسؤال · the opening screen: a black page, a dot and a question |
 | `SOURCES.md` | مصادر كل حقيقة ومقطع · sources for every fact and video |
+
+## اصنع عالمك · Make your world
+
+دائرة «اصنع عالمك» في اللوحة الأولى: يضيف الزائر دائرة، ويختار مشهدها ولونها واسمها وقصتها، ويبني شخصية من أجزاء أصلية (شعر، معطف، وشاح، سلاح، قوة). صورته الخاصة تبقى في متصفحه (localStorage) ولا تُرفع. زر «شارك عالمي» يصنع رابطًا ينتهي بـ`#w=` يحمل النصوص والتصميم دون الصور، ولا يحتاج خادمًا. من يفتح الرابط يرى العالم ولا يُحفظ شيء في متصفحه.
+
+The “Make your world” circle on the first board: visitors add a circle, choose its scene, colour, name and story, and build a character from original parts (hair, coat, scarf, weapon, power). Their own picture stays in their browser (localStorage) and is never uploaded. “Share my world” makes a link ending in `#w=` with the text and design, never pictures, and needs no server. Whoever opens the link sees the world, and nothing is saved in their browser.
 
 ## القواعد · Rules
 
