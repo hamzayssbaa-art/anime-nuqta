@@ -12,6 +12,16 @@ Each video was opened on YouTube; the channel was confirmed on the results page 
 | Death Note | `NlJZ-YgAt-c` | Death Note \| OFFICIAL TRAILER | Crunchyroll (@crunchyroll) |
 | Solo Leveling | `YvGSK8mIlt8` | Solo Leveling \| OFFICIAL TRAILER | Crunchyroll (@crunchyroll) |
 | Naruto | `yeUpnIKt6k4` | Official English Trailer \| Naruto, Set 1 \| VIZ | VIZ Media (@vizmedia) |
+| Attack on Titan | `KKzmOh4SuBc` | Attack on Titan Official Trailer | Attack on Titan Official (@AttackonTitan_OfficialChannel) ¹ |
+| One Piece | `1KMcoJBMWE4` | One Piece \| We're Just Getting Started Trailer | Crunchyroll (@crunchyroll) |
+| Hunter x Hunter | `d6kBeJjTGnY` | Hunter X Hunter Set 1- Official Extended Trailer | VIZ Media (@vizmedia) |
+| Demon Slayer | `VQGCKyvzIM4` | Demon Slayer: Kimetsu no Yaiba Trailer 1 | Aniplex USA |
+
+¹ القناة لا تحمل شارة التوثيق، لكن وصفها يربط بالموقع الرسمي aot-portal.com. · The channel has no verified badge, but its description links to the official site aot-portal.com.
+
+بلا مقطع · No trailer:
+- Detective Conan / Case Closed: لم نجد مقطعًا رسميًا للمسلسل (وجدنا مقاطع الأفلام فقط)، فوضعنا الموقع الرسمي https://www.viz.com/case-closed · no official series trailer found (only film trailers), so the official site is linked instead.
+- Captain Tsubasa: وجدنا قنوات غير موثقة فقط، فوضعنا الموقعين الرسميين https://captain-tsubasa.world/en و https://www.viz.com/captain-tsubasa · only unverified channels found, so the official sites are linked instead.
 
 ## الحقائق · Facts
 
@@ -25,16 +35,41 @@ Each video was opened on YouTube; the channel was confirmed on the results page 
 - Naruto (manga): https://en.wikipedia.org/wiki/Naruto, Masashi Kishimoto, Shueisha, Weekly Shōnen Jump, 21 Sep 1999 – 10 Nov 2014.
 - Naruto rating: https://tv.apple.com/us/show/umc.cmc.3i5nwaw2x5ejk401dxbs92rbm (TV-PG).
 - Naruto official site: https://naruto-official.com/en
+- Attack on Titan: https://en.wikipedia.org/wiki/Attack_on_Titan, Hajime Isayama, Kodansha, Bessatsu Shōnen Magazine, Sep 2009 – Apr 2021; Wit Studio (seasons 1–3), MAPPA (season 4); TV Apr 2013 – 2022, 87 episodes, specials 2023. Rating TV-MA: https://tv.apple.com/us/show/attack-on-titan/umc.cmc.1o8bhtjzw43b5sxvfr1g2qc5
+- One Piece: https://en.wikipedia.org/wiki/One_Piece, Eiichiro Oda, Shueisha, Weekly Shōnen Jump from 22 Jul 1997; Toei Animation, Fuji TV from 20 Oct 1999. Rating TV-14: https://tv.apple.com/us/show/one-piece/umc.cmc.2jf3h5bibsseewr9bh0rg5kcl
+- Detective Conan / Case Closed: https://en.wikipedia.org/wiki/Case_Closed, Gosho Aoyama, Shogakukan, Weekly Shōnen Sunday from 5 Jan 1994; TMS Entertainment with Yomiuri TV from 8 Jan 1996. Rating 15 (Ireland): https://tv.apple.com/ie/show/case-closed-detective-conan/umc.cmc.o4e5fbtkmgjivlpghedf8a6x
+- Captain Tsubasa: https://en.wikipedia.org/wiki/Captain_Tsubasa, Yōichi Takahashi, Shueisha, Weekly Shōnen Jump, 31 Mar 1981 – 9 May 1988; 1983 anime by Tsuchida Production, TV Tokyo, Oct 1983 – Mar 1986, 128 episodes; 2018 anime by David Production, TV Tokyo, 2 Apr 2018 – 1 Apr 2019. Rating TV-14 (2018 series): https://tv.apple.com/us/show/captain-tsubasa/umc.cmc.325ab7yststhplpq6hf0bj7wj. Arabic title «الكابتن ماجد» (elcinema, Apple TV Qatar).
+- Hunter x Hunter: https://en.wikipedia.org/wiki/Hunter_×_Hunter, Yoshihiro Togashi, Shueisha, Weekly Shōnen Jump from 3 Mar 1998; 2011 anime by Madhouse, Nippon TV, 2 Oct 2011 – 23 Sep 2014, 148 episodes. Rating TV-14: https://tv.apple.com/us/show/hunter-x-hunter/umc.cmc.6iubybdmze8hzxhis7q2gzmk3
+- Demon Slayer: https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba, Koyoharu Gotouge, Shueisha, Weekly Shōnen Jump, 15 Feb 2016 – 18 May 2020; ufotable from 6 Apr 2019, season 1 26 episodes to 28 Sep 2019 (https://en.wikipedia.org/wiki/List_of_Demon_Slayer:_Kimetsu_no_Yaiba_episodes). Taishō setting per Crunchyroll's description. Rating TV-14: https://tv.apple.com/us/show/demon-slayer-kimetsu-no-yaiba/umc.cmc.1lfa5s90fe9hsizlhvvkcpxiq
 
 ## المنصات · Platforms
 
 - https://www.crunchyroll.com/series/G6QWD3EE6/death-note
 - https://www.crunchyroll.com/series/GDKHZEJ0K/solo-leveling
 - https://www.crunchyroll.com/series/GY9PJ5KWR/naruto
+- https://www.crunchyroll.com/series/GY5P48XEY/demon-slayer-kimetsu-no-yaiba
+- Apple TV links above · روابط Apple TV أعلاه
 
 التوفر يختلف من بلد لآخر. · Availability differs by country.
 
 ## الصور · Images
 
-لا يحوي الموقع أي صورة من أي عمل. الخلفيات مرسومة بالكود في `anime.js` و`scenes.js`.
-The site contains no image from any work. Backgrounds are drawn in code in `anime.js` and `scenes.js`.
+لا يحوي الموقع أي صورة من أي أنمي. الخلفيات وشاشة البداية مرسومة بالكود في `anime.js` و`scenes.js` و`intro.js`.
+The site contains no image from any anime. Backgrounds and the opening screen are drawn in code in `anime.js`, `scenes.js` and `intro.js`.
+
+### قسم الجذور · Roots section
+
+صور حقيقية تُحمَّل من Wikimedia Commons حين تكبر دائرتها على الشاشة، ولا تُنسخ إلى المستودع. تحققنا من رخصة كل ملف عبر واجهة Commons (حقل LicenseShortName) في 27 ديسمبر 2026: كلها «Public domain».
+Real images loaded from Wikimedia Commons only when their circle grows on screen; none is copied into the repo. Each file's licence was checked through the Commons API (LicenseShortName) on 27 December 2026: all are “Public domain”.
+
+| الملف · File | العمل · Work | المصدر الأصلي · Original source |
+|---|---|---|
+| https://commons.wikimedia.org/wiki/File:Chouju_sumou.jpg | Chōjū-jinbutsu-giga | Wikimedia Commons |
+| https://commons.wikimedia.org/wiki/File:Chouju_tugwar.jpg | Chōjū-jinbutsu-giga | suntory.com |
+| https://commons.wikimedia.org/wiki/File:Chouju_swimming.jpg | Chōjū-jinbutsu-giga | suntory.com |
+| https://commons.wikimedia.org/wiki/File:Hokusai_manga_vol.8.jpg | Hokusai Manga, vol. 8 (1817) | Wikimedia Commons |
+| https://commons.wikimedia.org/wiki/File:Random_Sketches_by_Hokusai,_Volume_7_(5765903460).jpg | Hokusai Manga, vol. 7 (cover) | San Diego Museum of Art (via Flickr) |
+| https://commons.wikimedia.org/wiki/File:Hokusai_sketches_-_hokusai_manga_vol6.jpg | Hokusai Manga, vol. 6 | Wikimedia Commons |
+| https://commons.wikimedia.org/wiki/File:Little_Nemo_1905-10-15.jpg | Little Nemo in Slumberland, 15 Oct 1905 | archive.org |
+| https://commons.wikimedia.org/wiki/File:Little_Nemo_1905-11-26.jpg | Little Nemo in Slumberland, 26 Nov 1905 | Comic Strip Library |
+| https://commons.wikimedia.org/wiki/File:Little_Nemo_1905-12-10.jpg | Little Nemo in Slumberland, 10 Dec 1905 | archive.org |

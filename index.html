@@ -17,7 +17,13 @@ button:active{transform:translateY(1px)}
 .main{background:var(--ink);color:var(--paper)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#intro{position:fixed;inset:0;z-index:50;background:#000;touch-action:none;cursor:pointer}
+#intro canvas{display:block}
+#intro button{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));inset-inline-end:18px;background:none;border:1px solid rgba(255,255,255,.35);color:rgba(255,255,255,.75);border-radius:999px;padding:8px 16px;font:inherit;font-size:15px}
+#pane figure{margin:16px 0}#pane figure img{display:block;width:100%;height:auto;border-radius:10px;background:#efe6d2;min-height:120px}
+#pane figcaption{font-size:15px;color:#5a5470;margin-top:6px;line-height:1.7}
 </style></head><body>
+<div id="intro"><canvas></canvas><button type="button"></button></div>
 <style>
 #cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:grab}
 header{position:fixed;inset:0 0 auto;padding:12px 14px;display:flex;gap:8px;align-items:center;pointer-events:none}
@@ -79,5 +85,5 @@ header>*{pointer-events:auto}
 <div class="row"><button class="main" data-t="ok"></button><button type="button" id="eC" data-t="cp"></button><button type="button" id="eD" data-t="del"></button></div></form></div>
 <footer id="foot"><span id="fz"></span><button id="fc"></button><small id="fw" hidden></small></footer>
 <div id="pane" hidden><article role="dialog" aria-modal="true" aria-labelledby="pH"><div class="ph"><h2 id="pH"></h2><button id="pX"></button></div><div id="pB"></div></article></div>
-<script src="scenes.js"></script><script src="anime.js"></script><script src="board.js"></script>
+<script src="scenes.js"></script><script src="anime.js"></script><script src="board.js"></script><script src="intro.js"></script>
 </body></html>
