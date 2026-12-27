@@ -76,3 +76,16 @@ Real images loaded from Wikimedia Commons only when their circle grows on screen
 | https://commons.wikimedia.org/wiki/File:Little_Nemo_1905-10-15.jpg | Little Nemo in Slumberland, 15 Oct 1905 | archive.org |
 | https://commons.wikimedia.org/wiki/File:Little_Nemo_1905-11-26.jpg | Little Nemo in Slumberland, 26 Nov 1905 | Comic Strip Library |
 | https://commons.wikimedia.org/wiki/File:Little_Nemo_1905-12-10.jpg | Little Nemo in Slumberland, 10 Dec 1905 | archive.org |
+
+## الموسيقى · Music
+
+| | |
+|---|---|
+| المقطوعة · Piece | Gymnopédie No. 1, Erik Satie (1888) |
+| العزف · Performance | Michael Laucke, guitar (recorded 2001) |
+| الرخصة · Licence | Public domain (Wikimedia Commons, permission confirmed by VRT ticket #2016052310032124) |
+| الصفحة · File page | https://commons.wikimedia.org/wiki/File:Satie_Gymnopedie_No_1_performed_by_Michael_Laucke.flac |
+| الملف المستخدم · File used | Commons' own mp3 / ogg transcodes of that file, streamed from upload.wikimedia.org |
+
+لا يُحمَّل الملف قبل أن يلمس الزائر النقطة أو زر التخطي، ويتوقف أثناء تشغيل أي مقطع فيديو، ويُحفظ اختيار الكتم في المتصفح.
+Nothing loads before the visitor taps the dot or Skip. It pauses while a trailer plays, and the mute choice is kept in the browser.

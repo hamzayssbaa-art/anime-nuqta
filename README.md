@@ -20,7 +20,8 @@ An endless zoom board: every circle grows into a world with more circles inside,
 | `scenes.js` | المشاهد المرسومة الأصلية · the original drawn scenes |
 | `anime.js` | بيانات العوالم التسعة وقسم الجذور ومشاهد الجو والنوافذ · data for the nine worlds and the roots section, mood scenes, panels |
 | `make.js` | القسم 3: اصنع عالمك، والشخصية، ورابط المشاركة · section 3: make your world, the character, the share link |
-| `intro.js` | شاشة البداية: صفحة سوداء ونقطة وسؤال · the opening screen: a black page, a dot and a question |
+| `intro.js` | شاشة البداية بالعربية دائمًا: صفحة سوداء ونقطة وسؤال، وسطر إنجليزي صغير · the opening screen, always in Arabic with a small English line |
+| `music.js` | موسيقى هادئة (ساتي، ملكية عامة) تبدأ بعد لمسة الزائر، وزر الكتم · calm music (Satie, public domain) that starts after the visitor's tap, and the mute button |
 | `SOURCES.md` | مصادر كل حقيقة ومقطع · sources for every fact and video |
 
 ## اصنع عالمك · Make your world

@@ -29,6 +29,7 @@ button:active{transform:translateY(1px)}
 #guest{position:fixed;inset:70px 12px auto;margin:auto;max-width:560px;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--paper);border-radius:16px;padding:8px 10px 8px 14px;font:500 15px/1.35 var(--k);z-index:3}
 #guest button{min-height:34px;font-size:14px;flex:none;color:var(--ink);background:var(--paper)}
 #pane .lnk{width:100%;font:400 14px/1.4 monospace;border:2px solid var(--ink);border-radius:10px;padding:8px;direction:ltr}
+#mus{width:46px;padding:0;font-size:22px;text-decoration:line-through;opacity:.85}#mus.on{background:var(--hot);border-color:var(--hot);color:#fff;text-decoration:none;opacity:1}
 #pane figure{margin:16px 0}#pane figure img{display:block;width:100%;height:auto;border-radius:10px;background:#efe6d2;min-height:120px}
 #pane figcaption{font-size:15px;color:#5a5470;margin-top:6px;line-height:1.7}
 </style></head><body>
@@ -81,7 +82,7 @@ header>*{pointer-events:auto}
 .pill{display:inline-block;border:2px solid var(--ink);border-radius:14px;padding:1px 10px;font:500 15px var(--k);margin:2px 0}
 </style>
 <canvas id="cv"></canvas>
-<header><div id="ring"></div><button id="lng"></button></header>
+<header><div id="ring"></div><button id="mus" type="button" aria-pressed="false"></button><button id="lng"></button></header>
 <div id="hint" aria-live="polite"><span></span></div>
 <section id="bar"><div><span id="kind"></span><h1 id="nm"></h1><p id="tx"></p>
 <div class="row"><button class="z" id="out">−</button><button class="z" id="in">+</button><button class="main" id="opn" hidden></button><button class="main" id="auto"></button><button id="add"></button><button id="det"></button></div></div></section>
@@ -99,5 +100,5 @@ header>*{pointer-events:auto}
 <div class="row"><button class="main" data-t="ok"></button><button type="button" id="eSh"></button><button type="button" id="eC" data-t="cp"></button><button type="button" id="eD" data-t="del"></button></div></form></div>
 <footer id="foot"><span id="fz"></span><button id="fc"></button><small id="fw" hidden></small></footer>
 <div id="pane" hidden><article role="dialog" aria-modal="true" aria-labelledby="pH"><div class="ph"><h2 id="pH"></h2><button id="pX"></button></div><div id="pB"></div></article></div>
-<script src="scenes.js"></script><script src="make.js"></script><script src="anime.js"></script><script src="board.js"></script><script src="intro.js"></script>
+<script src="scenes.js"></script><script src="make.js"></script><script src="anime.js"></script><script src="board.js"></script><script src="music.js"></script><script src="intro.js"></script>
 </body></html>
