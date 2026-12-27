@@ -14,7 +14,7 @@
  // متى يظهر كل حرف ومتى تلتحم الكلمة؛ يتغيّر حين تُنطق الحروف · when each letter shows and when the word joins; changed while the letters are spoken
  let AP=TX.L.map((_,i)=>t4+i*dl),MG=t5,ME=t6,saying=0;
  // نطق الحروف بصوت الجهاز العربي إن وُجد · speak the letters with the device's own Arabic voice, if it has one
- const SS=self.speechSynthesis,VO=()=>{try{const v=SS.getVoices().filter(v=>/^ar/i.test(v.lang));return v.find(v=>/SA|EG/i.test(v.lang))||v[0]||null}catch(e){return null}};
+ const SS=self.speechSynthesis,VO=()=>{try{const v=SS.getVoices().filter(v=>/^ar([-_]|$)/i.test(v.lang));return v.find(v=>v.localService&&/SA|EG/i.test(v.lang))||v.find(v=>v.localService)||v.find(v=>/SA|EG/i.test(v.lang))||v[0]||null}catch(e){return null}};
  try{SS&&SS.getVoices();SS&&SS.addEventListener&&SS.addEventListener('voiceschanged',()=>{})}catch(e){}
  const SAY=[['نون',0],['قاف',1],['طاها',2],['نُقْطَة','w']];
  let burst=0,done=0;const sparks=[];
@@ -58,8 +58,8 @@
   saying=1;const now=()=>performance.now()-T0;AP=TX.L.map(()=>Infinity);MG=ME=Infinity;self.MUSIC&&MUSIC.start(true);
   const fin=()=>{if(burst)return;clearTimeout(wd);wd=setTimeout(()=>{bang();self.MUSIC&&MUSIC.reveal()},700)};
   const dog=(ms=2500)=>{clearTimeout(wd);wd=setTimeout(()=>{stopSay();const t=now();AP=TX.L.map((_,i)=>t+i*dl);MG=t+n0*dl+300;ME=MG+700;wd=setTimeout(()=>{bang();self.MUSIC&&MUSIC.reveal()},n0*dl+1800)},ms)};
-  const n0=TX.L.length;try{SS.cancel()}catch(e){}
-  SAY.forEach(([s,i],j)=>{const u=new SpeechSynthesisUtterance(s);u.voice=v;u.lang=v.lang;u.rate=.8;u.pitch=1;
+  const n0=TX.L.length;try{if(SS.speaking||SS.pending)SS.cancel()}catch(e){}
+  SAY.forEach(([s,i],j)=>{const u=new SpeechSynthesisUtterance(s);u.voice=v;u.lang=String(v.lang).replace('_','-');u.rate=.8;u.pitch=1;u.volume=1;
    u.onstart=()=>{if(burst)return;dog(6000);const t=now();if(i==='w'){MG=t;ME=t+700}else AP[i]=t};
    if(j===SAY.length-1){u.onend=fin;u.onerror=fin}SS.speak(u)});dog();return true}
  function bang(){if(burst)return;saying=0;clearTimeout(wd);burst=performance.now();skip.hidden=true;const C=['#e8335d','#1f8fe0','#f5a800','#12a67c','#8a4be0','#ff6b35','#ffffff'];
