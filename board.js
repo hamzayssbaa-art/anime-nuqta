@@ -45,7 +45,7 @@ function paint(){budget=crisp?99:4;late=0;cx.setTransform(D,0,0,D,0,0);cx.fillSt
 /* ---------- الحركة ---------- */
 let an=null,auto=0,place=0;
 function to(n,d=1.5,R1){if(!place)$('hint').hidden=true;// يطير إلى عالم n؛ يحسب مكانه على الشاشة الآن
- let p=[],m=n,ok=0;while(m){if(m===cur){ok=1;break}p.unshift(m);m=m.parent}let x=V.x,y=V.y,r=V.r;if(ok)for(const k of p){x+=k.x*r;y+=k.y*r;r*=k.r}else{m=cur;while(m!==n){const u=up(m);r=r/m.r;x-=m.x*r;y-=m.y*r;m=u}}
+ let p=[],m=n,ok=0;while(m){if(m===cur){ok=1;break}p.unshift(m);m=m.parent}let x=V.x,y=V.y,r=V.r;if(ok)for(const k of p){x+=k.x*r;y+=k.y*r;r*=k.r}else{m=cur;let g=0;while(m!==n&&g++<60){const u=up(m);r=r/m.r;x-=m.x*r;y-=m.y*r;m=u}if(m!==n){cur=n;V={x:W/2,y:H/2,r:fit()};settle();ask();return}}// حارس: n ليس فوقنا ولا تحتنا · guard: n is neither above nor below
  const X=W/2,Y=H/2,G=R1||fit();if(calm){cur=n;V={x:X,y:Y,r:G};settle();moved=1;ask();return}an={n,x,y,r,X,Y,G,t:0,d}}
 function stepAn(dt){const a=an;a.t=Math.min(1,a.t+dt/a.d);const e=auto?a.t:a.t*a.t*(3-2*a.t),r=a.r*Math.pow(a.G/a.r,e),q=a.G===a.r?1-e:(1/r-1/a.G)/(1/a.r-1/a.G),z=r/a.r*q;// المركز يقترب مع التكبير
  V={x:a.X+(a.x-a.X)*z,y:a.Y+(a.y-a.Y)*z,r};cur=a.n;settle();if(a.t>=1){an=null;if(auto)next()}}
@@ -84,6 +84,7 @@ function words(){const d=document.documentElement;d.lang=lang;d.dir=li()?'ltr':'
 $('lng').onclick=()=>{lang=li()?'ar':'en';try{localStorage.nlang=lang}catch(e){}words()};
 function size(){const f=W&&V.r/fit();D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;if(f){V={x:W/2,y:H/2,r:Math.max(1,f)*fit()};settle()}else V={x:W/2,y:H/2,r:fit()};crisp=0;idle=performance.now();ask()}
 const snap=self.claude?.hot;snap?.snapshot(()=>{const a=[];let n=focus();while(n.parent&&!/^\^/.test(n.id)&&n.id!=='0'){a.unshift(n.id);n=n.parent}return{a}});
-addEventListener('resize',size);size();words();if(self.SHARED){let n=root;for(const id of SHARED.path){const k=kids(n).find(k=>k.id===id);if(!k)break;n=k}if(n!==root){cur=n;V={x:W/2,y:H/2,r:fit()};settle();ask()}}snap?.ready?.(d=>{let n=root;for(const id of d.a||[]){const k=kids(n).find(k=>k.id===id);if(!k)break;n=k}if(n!==root){cur=n;V={x:W/2,y:H/2,r:fit()};settle();ask()}});
+addEventListener('resize',size);size();words();let back=null;try{back=JSON.parse(sessionStorage.npath||'null');sessionStorage.removeItem('npath')}catch(e){}
+if(self.SHARED||back){let n=root;for(const id of back||SHARED.path){const k=kids(n).find(k=>k.id===id);if(!k)break;n=k}if(n!==root){cur=n;V={x:W/2,y:H/2,r:fit()};settle();ask()}}snap?.ready?.(d=>{let n=root;for(const id of d.a||[]){const k=kids(n).find(k=>k.id===id);if(!k)break;n=k}if(n!==root){cur=n;V={x:W/2,y:H/2,r:fit()};settle();ask()}});
 requestAnimationFrame(frame);self.REDRAW=n=>{drop(n);crisp=0;idle=performance.now();ask()};self.BOARD={get S(){return S},save,kids,root,to,focus,addPt,info,say,get E(){return E},get lang(){return lang}};window.__b={root,kids,to,info,get cur(){return cur},set cur(n){cur=n;V={x:W/2,y:H/2,r:fit()};settle();crisp=1;ask()},get V(){return V},node,focus,up,settle};
 }

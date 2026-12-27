@@ -1,7 +1,7 @@
 // شاشة البداية: صفحة سوداء، قلم يرسم نقطة بيضاء، ثم «ماذا ترى؟»، ثم الحروف ن ق ط ة، ولمسة النقطة تفجّر العالم.
 // Opening: a black page, a pen draws a white dot, "What do you see?", the letters of نقطة, and a tap bursts the world open.
 (()=>{const box=document.getElementById('intro');if(!box)return;
- const q=new URLSearchParams(location.search);if(q.has('nointro')){box.remove();return}
+ const q=new URLSearchParams(location.search);let skip0=0;try{skip0=sessionStorage.nskip;sessionStorage.removeItem('nskip')}catch(e){}if(q.has('nointro')||skip0){box.remove();return}
  const ar=document.documentElement.lang!=='en',cv=box.querySelector('canvas'),x=cv.getContext('2d'),skip=box.querySelector('button');
  const TX=ar?{q:'ماذا ترى؟',L:['ن','ق','ط','ة'],w:'نقطة',tap:'المس النقطة',skip:'تخطَّ',font:'"Noto Naskh Arabic","Amiri","Geeza Pro",serif'}
   :{q:'What do you see?',L:['P','O','I','N','T'],w:'Point',tap:'Touch the dot',skip:'Skip',font:'Georgia,"Times New Roman",serif'};

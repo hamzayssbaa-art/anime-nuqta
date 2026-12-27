@@ -44,13 +44,14 @@ Each video was opened on YouTube; the channel was confirmed on the results page 
 
 ## المنصات · Platforms
 
-- https://www.crunchyroll.com/series/G6QWD3EE6/death-note
 - https://www.crunchyroll.com/series/GDKHZEJ0K/solo-leveling
 - https://www.crunchyroll.com/series/GY9PJ5KWR/naruto
 - https://www.crunchyroll.com/series/GY5P48XEY/demon-slayer-kimetsu-no-yaiba
 - Apple TV links above · روابط Apple TV أعلاه
 
 التوفر يختلف من بلد لآخر. · Availability differs by country.
+
+فحص 27 ديسمبر 2026: فتحنا كل رابط. صفحة Death Note على Crunchyroll قالت «Unfortunately, this show’s videos aren’t available»، فحذفنا الرابط وأبقينا Apple TV. · Checked 27 Dec 2026: every link was opened. Crunchyroll’s Death Note page said the show’s videos aren’t available, so that link was removed and Apple TV kept.
 
 ## الصور · Images
 

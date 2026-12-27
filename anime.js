@@ -30,7 +30,7 @@ const A=[
  facts:[['أنمي تلفزيوني من 37 حلقة، عُرض من أكتوبر 2006 إلى يونيو 2007 على Nippon TV.','A 37-episode TV anime that aired from October 2006 to June 2007 on Nippon TV.'],
   ['المانغا الأصلية في مجلة Weekly Shōnen Jump من ديسمبر 2003 إلى مايو 2006.','The original manga ran in Weekly Shōnen Jump from December 2003 to May 2006.']],
  rating:['TV-14 في الولايات المتحدة حسب صفحة Apple TV. التصنيف يختلف من بلد لآخر.','TV-14 in the United States, per the Apple TV listing. Ratings differ by country.'],
- watch:[['Crunchyroll','https://www.crunchyroll.com/series/G6QWD3EE6/death-note'],['Apple TV','https://tv.apple.com/us/show/death-note/umc.cmc.5gedggwjieh0svzbxfsfvhiu1']]},
+ watch:[['Apple TV','https://tv.apple.com/us/show/death-note/umc.cmc.5gedggwjieh0svzbxfsfvhiu1']]},
 {id:'sl',scene:'gate',
  name:['سولو ليفلينغ','Solo Leveling'],
  genre:['فانتازيا وأكشن','Action fantasy'],
@@ -271,7 +271,7 @@ const FAC=[
 const HUB={ar:['عوالم الأنمي','بوابة الأنمي','كل دائرة هنا عالم أنمي حقيقي. ادخل واحدة لتشاهد وتقرأ.'],en:['Anime worlds','Anime gate','Every circle here is a real anime world. Enter one to watch and read.']};
 const L=lng=>lng==='en'?1:0;
 self.FIXKIDS=n=>{
- if(n.id==='0'){const r=[{id:'a',kind:'animehub',extra:{hub:1}}];r[3]={id:'r',kind:'rootshub',extra:{roots:1},pos:PORT?[-.25,.32,.12]:[-.33,.33,.12]};r[4]={id:'m',kind:'makehub',extra:{open:1},pos:PORT?[.25,.33,.12]:[.3,.36,.14]};return r}
+ if(n.id==='0'){const r=[{id:'a',kind:'animehub',extra:{hub:1}}];r[3]={id:'r',kind:'rootshub',extra:{roots:1},pos:PORT?[-.25,.32,.12]:[-.5,.2,.13]};r[4]={id:'m',kind:'makehub',extra:{open:1},pos:PORT?[.25,.33,.12]:[.5,.2,.13]};return r}
  if(n.roots)return ROOTS.map(w=>({id:w.id,kind:'rootwork',extra:{rw:w}}));
  if(n.rw&&!n.ri)return n.rw.imgs.map((m,j)=>({id:'i'+j,kind:'rootimg',extra:{rw:n.rw,ri:m}}));
  if(n.hub)return A.map(w=>({id:w.id,kind:w.scene,extra:{ai:w}}));
@@ -461,5 +461,9 @@ SPOTS.animehub=PORT?[-.45,-.1,.25].flatMap(y=>[-.27,0,.27].map(x=>[x,y,.11])):[.
 SPOTS.rootshub=SPOTS.rootwork=PORT?[[0,-.36,.19],[-.21,.13,.17],[.21,.13,.17]]:[[0,-.2,.2],[-.52,0,.18],[.52,0,.18]];
 SPOTS.nightdesk=SPOTS.gate=SPOTS.forestvillage=SPOTS.fogcity=SPOTS.opensea=SPOTS.mysterystreet=SPOTS.stadium=SPOTS.wildpath=SPOTS.nightforest=PORT?[[0,-.4,.15],[-.24,-.08,.12],[.24,-.08,.12],[-.24,.26,.12],[.24,.26,.12]]:[[0,-.2,.16],[-.55,-.15,.13],[.55,-.15,.13],[-.55,.22,.12],[.55,.22,.12]];
 SPOTS.facet=SPOTS.rootimg=[[-.6,-.5,.12],[.6,-.5,.1],[-.6,.5,.1],[.6,.5,.12]];
+// إذا دار الهاتف بين الطول والعرض نعيد التحميل في المكان نفسه، لأن المواضع تُختار عند التحميل
+// when the phone turns between portrait and landscape, reload at the same place, because positions are chosen at load
+let rot=0;addEventListener('resize',()=>{clearTimeout(rot);rot=setTimeout(()=>{if((innerHeight>=innerWidth)===PORT)return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)||!$('ed').hidden||!$('pane').hidden)return;
+ try{const ids=[];let n=BOARD.focus();while(n&&n.id!=='0'&&!/^\^/.test(n.id)){ids.unshift(n.id);n=n.parent}sessionStorage.npath=JSON.stringify(ids);sessionStorage.nskip='1'}catch(e){}location.reload()},450)});
 for(const k of['animehub','nightdesk','gate','forestvillage','facet','fogcity','opensea','mysterystreet','stadium','wildpath','nightforest','rootshub','rootwork','rootimg'])WORLD[k]=WORLD[k]||[['',''],['','']];
 }
