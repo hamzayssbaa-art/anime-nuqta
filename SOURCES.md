@@ -89,3 +89,8 @@ Real images loaded from Wikimedia Commons only when their circle grows on screen
 
 لا يُحمَّل الملف قبل أن يلمس الزائر النقطة أو زر التخطي، ويتوقف أثناء تشغيل أي مقطع فيديو، ويُحفظ اختيار الكتم في المتصفح.
 Nothing loads before the visitor taps the dot or Skip. It pauses while a trailer plays, and the mute choice is kept in the browser.
+
+## نطق الحروف · Spoken letters
+
+عند لمس النقطة يُنطق «نون، قاف، طاها» ثم «نقطة» بصوت النطق العربي المثبّت في جهاز الزائر (Web Speech API). لا يُحمَّل أي تسجيل، وإن لم يجد الجهاز صوتًا عربيًا أو كان الزائر قد كتم الصوت ينفجر العالم مباشرة بلا نطق.
+On the tap, the device's own Arabic text-to-speech voice says the letter names and then the word. No recording is loaded. With no Arabic voice, or with sound turned off, the world opens straight away.
